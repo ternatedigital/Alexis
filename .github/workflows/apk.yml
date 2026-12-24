@@ -25,7 +25,7 @@ jobs:
   uji:
     needs: rakit
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -40,7 +40,7 @@ jobs:
           arch: x86_64
           cores: 4
           ram-size: 4096M
-          disable-animations: false
+          disable-animations: true
           emulator-options: -skin 1080x2388 -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash uji/uji.sh
       - name: Simpan bukti uji

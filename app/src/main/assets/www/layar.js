@@ -83,7 +83,8 @@ let mutu=1,jeda=31,hemat=AX.ambil('hemat')=='1',hitung=0,lambat=0,sbl=0;
 const aturMutu=q=>{mutu=q;for(const c of[cv,$('atas')]){c.width=Math.round(1080*q);c.height=Math.round(2388*q);c.getContext('2d').setTransform(q,0,0,q,0,0)}};
 const aturHemat=()=>{jeda=hemat?62:31;aturMutu(hemat?.6:Number(AX.ambil('mutu'))||1);hitung=lambat=0};
 const putar=w=>{requestAnimationFrame(putar);if(document.hidden||$('laci').classList.contains('buka')||w-akhir<jeda)return;const d=w-sbl;sbl=w;akhir=w;frame((w/12000+.3)%1,(w/24000+.33)%1);hidup(w);
- if(!hemat&&d<400){hitung++;lambat+=d;if(hitung>=90){if(lambat/hitung>52&&mutu>.5){aturMutu(mutu>.8?.75:.5);AX.simpan('mutu',String(mutu))}console.log('jeda bingkai '+Math.round(lambat/hitung)+' ms, mutu '+mutu);hitung=lambat=0}}};
+ // jeda > 3 detik berarti layar baru dibuka lagi, bukan lambat
+ if(!hemat&&d<3000){hitung++;lambat+=d;const r=lambat/hitung;if(hitung>=90||hitung>=6&&r>220){if(r>52){if(mutu>.4){aturMutu(mutu>.8?.7:.38);AX.simpan('mutu',String(mutu))}else jeda=r>220?500:62}console.log('jeda bingkai '+Math.round(r)+' ms, mutu '+mutu);hitung=lambat=0}}};
 // lembar menu
 const lembar=(judul,ket,isi)=>{const l=$('lembar');l.textContent='';const b=document.createElement('b');b.textContent=judul;l.append(b);if(ket){const p=document.createElement('p');p.textContent=ket;l.append(p)}for(const[t,f]of[...isi,['Batal',()=>{}]]){const k=document.createElement('button');k.textContent=t;k.onclick=()=>{$('tirai').classList.remove('buka');f()};l.append(k)}$('tirai').classList.add('buka')};
 $('tirai').onclick=e=>{if(e.target==$('tirai'))$('tirai').classList.remove('buka')};
