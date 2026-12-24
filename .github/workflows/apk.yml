@@ -1,0 +1,63 @@
+name: Buat APK
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rakit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: gradle --no-daemon assembleRelease
+      - run: |
+          mkdir -p keluar
+          cp app/build/outputs/apk/release/app-release.apk keluar/Alexis-Launcher.apk
+          "$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner" verify --verbose keluar/Alexis-Launcher.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: keluar }
+
+  uji:
+    needs: rakit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: keluar }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          cores: 4
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash uji/uji.sh
+      - name: Simpan bukti uji
+        if: always()
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan bukti-uji
+          git rm -rfq --cached .
+          git add -f hasil
+          git commit -qm "Bukti uji ${{ github.sha }}"
+          git push -f origin bukti-uji
+
+  rilis:
+    needs: [rakit, uji]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: keluar }
+      - env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+        run: gh release create "v1.${{ github.run_number }}" keluar/Alexis-Launcher.apk --target "${{ github.sha }}" --title "Alexis Launcher 1.${{ github.run_number }}" --notes "Unduh Alexis-Launcher.apk di bawah ini, lalu buka di HP."

@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'id.alexis.launcher'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'id.alexis.launcher'
+        minSdk 26
+        targetSdk 34
+        def nomor = System.getenv('GITHUB_RUN_NUMBER')
+        versionCode nomor ? nomor.toInteger() : 1
+        versionName "1.${versionCode}"
+    }
+    signingConfigs {
+        // Kunci pengembangan, bukan kunci Play Store: dipakai agar APK baru bisa menimpa yang lama.
+        pribadi { storeFile file('alexis-dev.jks'); storePassword 'android'; keyAlias 'alexis'; keyPassword 'android' }
+    }
+    buildTypes { release { signingConfig signingConfigs.pribadi; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError false; checkReleaseBuilds false }
+}

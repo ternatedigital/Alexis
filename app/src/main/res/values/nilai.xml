@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nama">Alexis</string>
+    <string name="nama_kunci">Alexis Layar Kunci</string>
+    <string name="ket_kunci">Laba-laba memburu dan menangkap serangan di atas peta (simulasi).</string>
+    <color name="latar">#020403</color>
+    <style name="Alexis" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/latar</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">#3df59a</item>
+    </style>
+</resources>
