@@ -1,0 +1,3 @@
+    topResumedActivity=ActivityRecord{c1d2319 u0 com.android.settings/.Settings$NetworkDashboardActivity} t10}
+        state=RESUMED stopped=false delayedResume=false finishing=false
+        state=RESUMED stopped=false delayedResume=false finishing=false

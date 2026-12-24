@@ -1,0 +1,4 @@
+12-24 12:24:24.398  3603  3651 W Alexis  : tidak ada: /favicon.ico
+12-24 12:24:27.224  3603  3603 I AlexisJS: LOG ALEXIS siap, aplikasi: 18, layar 1080x2388, animasi dimatikan sistem @117
+12-24 12:25:19.544  3603  3658 W Alexis  : tidak ada: /favicon.ico
+12-24 12:25:20.914  3603  3603 I AlexisJS: LOG ALEXIS siap, aplikasi: 18, layar 1080x2388, animasi dimatikan sistem @117

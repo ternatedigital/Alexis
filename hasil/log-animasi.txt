@@ -1,0 +1,23 @@
+12-24 12:25:53.261  7084  7130 W Alexis  : tidak ada: /favicon.ico
+12-24 12:25:55.751  7084  7084 I AlexisJS: LOG ALEXIS siap, aplikasi: 18, layar 1080x2388 @117
+12-24 12:25:59.708  7084  7084 I AlexisJS: LOG jeda bingkai 617 ms, mutu 0.7 @87
+12-24 12:26:01.287  7084  7084 I AlexisJS: LOG jeda bingkai 269 ms, mutu 0.38 @87
+12-24 12:26:02.725  7084  7084 I AlexisJS: LOG jeda bingkai 250 ms, mutu 0.38 @87
+12-24 12:26:05.602  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:08.593  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:11.597  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:14.595  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:17.602  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:20.599  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:23.599  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:26.597  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:29.611  7084  7084 I AlexisJS: LOG jeda bingkai 503 ms, mutu 0.38 @87
+12-24 12:26:32.615  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:35.610  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:38.607  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:41.610  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:44.634  7084  7084 I AlexisJS: LOG jeda bingkai 503 ms, mutu 0.38 @87
+12-24 12:26:47.630  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:50.630  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:53.631  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
+12-24 12:26:56.623  7084  7084 I AlexisJS: LOG jeda bingkai 500 ms, mutu 0.38 @87
