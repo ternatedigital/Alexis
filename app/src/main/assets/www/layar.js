@@ -4,10 +4,11 @@ const $=i=>document.getElementById(i),tenang=matchMedia('(prefers-reduced-motion
 const AX=window.Alexis||(()=>{const p={};return{daftar:()=>JSON.stringify(window.CONTOH||[]),bawaan:()=>'{}',buka:k=>console.log('buka '+k),info(){},copot(){},ambil:k=>p[k]||'',simpan(k,v){p[k]=v},pasangKunci(){},jadikanUtama(){}}})();
 GL.tambah='M12 5v14M5 12h14';
 let APP=new Map,slot=[];const kotakIkon=[];
-const muatApp=()=>{APP=new Map(JSON.parse(AX.daftar()).map(a=>[a.k,a]))};
-const gambarnya=a=>{const[p,c]=a.k.split('/'),l=IKON[p];if(!l)return['',''];const q=l.find(x=>c.endsWith(x[0]))||(p=='com.android.contacts'&&/dial/i.test(c)?['','phone','']:l[0]);return[q[1],q[2]]};
+const muatApp=()=>{APP=new Map(JSON.parse(AX.daftar()).map(a=>[a.k,a]));BW=JSON.parse(AX.bawaan())};
+let BW={};const BG={phone:'phone',messages:'msg',chrome:'globe',camera:'cam',gallery:'img',settings:'gear'};
+const gambarnya=a=>{const[p,c]=a.k.split('/'),l=IKON[p];if(!l){for(const n in BG)if(BW[n]==p)return[BG[n],''];return['','']}const q=l.find(x=>c.endsWith(x[0]))||(p=='com.android.contacts'&&/dial/i.test(c)?['','phone','']:l[0]);return[q[1],q[2]]};
 const cariPaket=(p,re)=>{const l=[...APP.values()].filter(a=>a.k.startsWith(p+'/'));return(re&&l.find(a=>re.test(a.k)))||l[0]};
-const susunAwal=()=>{const bw=JSON.parse(AX.bawaan()),pakai=new Set,cari=n=>{let a=bw[n]&&cariPaket(bw[n],n=='phone'?/dial|phone|twelve/i:null);if(!a)for(const p in IKON){if(IKON[p].some(x=>x[3]==n)&&(a=cariPaket(p)))break}return a&&!pakai.has(a.k)?(pakai.add(a.k),a.k):''};
+const susunAwal=()=>{const bw=BW,pakai=new Set,cari=n=>{let a=bw[n]&&cariPaket(bw[n],n=='phone'?/dial|phone|twelve/i:null);if(!a)for(const p in IKON){if(IKON[p].some(x=>x[3]==n)&&(a=cariPaket(p)))break}return a&&!pakai.has(a.k)?(pakai.add(a.k),a.k):''};
  const l=[];for(const[i,n]of[[8,'phone'],[9,'messages'],[10,'chrome'],[11,'camera'],[0,'whatsapp'],[1,'instagram'],[2,'terminal'],[3,'youtube'],[4,'maps'],[5,'gallery'],[6,'tokopedia'],[7,'settings']])l[i]=cari(n);
  for(const n of['tiktok','facebook','shopee','telegram','playstore','gmail','spotify','calendar','clock','files','calculator'])for(let i=0;i<8;i++)if(!l[i]){l[i]=cari(n);break}return l};
 const simpanSlot=()=>AX.simpan('slot',JSON.stringify(slot));
@@ -82,7 +83,7 @@ let mutu=1,jeda=31,hemat=AX.ambil('hemat')=='1',hitung=0,lambat=0,sbl=0;
 const aturMutu=q=>{mutu=q;for(const c of[cv,$('atas')]){c.width=Math.round(1080*q);c.height=Math.round(2388*q);c.getContext('2d').setTransform(q,0,0,q,0,0)}};
 const aturHemat=()=>{jeda=hemat?62:31;aturMutu(hemat?.6:Number(AX.ambil('mutu'))||1);hitung=lambat=0};
 const putar=w=>{requestAnimationFrame(putar);if(document.hidden||$('laci').classList.contains('buka')||w-akhir<jeda)return;const d=w-sbl;sbl=w;akhir=w;frame((w/12000+.3)%1,(w/24000+.33)%1);hidup(w);
- if(!hemat&&d<400){hitung++;lambat+=d;if(hitung>=90){if(lambat/hitung>52&&mutu>.5){aturMutu(mutu>.8?.75:.5);AX.simpan('mutu',String(mutu))}hitung=lambat=0}}};
+ if(!hemat&&d<400){hitung++;lambat+=d;if(hitung>=90){if(lambat/hitung>52&&mutu>.5){aturMutu(mutu>.8?.75:.5);AX.simpan('mutu',String(mutu))}console.log('jeda bingkai '+Math.round(lambat/hitung)+' ms, mutu '+mutu);hitung=lambat=0}}};
 // lembar menu
 const lembar=(judul,ket,isi)=>{const l=$('lembar');l.textContent='';const b=document.createElement('b');b.textContent=judul;l.append(b);if(ket){const p=document.createElement('p');p.textContent=ket;l.append(p)}for(const[t,f]of[...isi,['Batal',()=>{}]]){const k=document.createElement('button');k.textContent=t;k.onclick=()=>{$('tirai').classList.remove('buka');f()};l.append(k)}$('tirai').classList.add('buka')};
 $('tirai').onclick=e=>{if(e.target==$('tirai'))$('tirai').classList.remove('buka')};
@@ -112,5 +113,5 @@ window.pulang=()=>{$('tirai').classList.remove('buka');tutupLaci()};
 window.muatUlang=()=>{muatApp();let ubah=false;slot.forEach((k,i)=>{if(k&&!APP.has(k)){slot[i]='';ubah=true}});if(ubah)simpanSlot();gambarSemua();laciBasi=true;if($('laci').classList.contains('buka')){isiLaci();saring()}};
 muatApp();try{slot=JSON.parse(AX.ambil('slot'))}catch(e){slot=susunAwal();simpanSlot()}
 gambarSemua();pilih(AX.ambil('peta')=='1'?1:0);aturHemat();
-initGlobe('bumi.jpg','lapisan.jpg').then(()=>{siap=true;console.log('ALEXIS siap, aplikasi: '+APP.size);if(tenang)diam();else requestAnimationFrame(putar)}).catch(e=>console.error('globe gagal: '+e));
+initGlobe('bumi.jpg','lapisan.jpg').then(()=>{siap=true;console.log('ALEXIS siap, aplikasi: '+APP.size+', layar '+innerWidth+'x'+innerHeight+(tenang?', animasi dimatikan sistem':''));$('tepi').getContext('2d').drawImage(ST,0,0,270,597);if(tenang)diam();else requestAnimationFrame(putar)}).catch(e=>console.error('globe gagal: '+e));
 }

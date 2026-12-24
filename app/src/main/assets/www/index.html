@@ -25,6 +25,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #bar button[aria-pressed=true]{background:#3df59a;color:#03110a;border-color:#3df59a}#bar #atur{color:#3df59a}
 .ik .n{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .t img{inset:24%!important;width:52%!important;height:52%!important;border-radius:22%}
+#tepi{position:fixed;inset:0;width:100vw;height:100vh;opacity:.8}
 /* laci aplikasi */
 #laci{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#030806f5;transform:translateY(102%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s;padding:44px 12px 0}
 #laci.buka{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
@@ -43,7 +44,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .lbr{width:100%;background:#050d0a;border-top:2px solid #3df59a;padding:16px 16px 34px;display:grid;gap:8px}
 .lbr b{font:700 16px 'DejaVu Sans Mono',monospace;color:#e3ece8}.lbr button{text-align:left;color:#dbe8e2;width:100%}.lbr p{margin:0 0 4px;font-size:14px;color:#a9bbb3}
 </style></head><body>
-<div id="hp"><div id="bar"><button id="bola" aria-pressed="true">Bola dunia</button><button id="datar" aria-pressed="false">Peta datar</button><button id="atur">Atur</button></div>
+<canvas id="tepi" width="270" height="597" aria-hidden="true"></canvas><div id="hp"><div id="bar"><button id="bola" aria-pressed="true">Bola dunia</button><button id="datar" aria-pressed="false">Peta datar</button><button id="atur">Atur</button></div>
 <canvas id="c" width="1080" height="2388" aria-hidden="true"></canvas><canvas id="atas" width="1080" height="2388" aria-hidden="true"></canvas>
 <div id="wkt"><div id="jam"></div><div id="tgl"></div></div></div>
 <div id="laci" role="dialog" aria-label="Semua aplikasi"><div id="kepala"><input id="cari" type="search" placeholder="cari aplikasi" autocomplete="off"><button id="tutup">Tutup</button></div><p id="pesan"></p><div id="isi"></div></div>
